@@ -1,0 +1,27 @@
+import heapq
+from collections import defaultdict
+class Solution:
+    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
+        graph = defaultdict(list)
+
+        for u, v, time in times:
+            graph[u].append((v, time))
+        
+        min_times = dict()
+        min_heap = [(0, k)] #distance from source to any node, node
+
+        while min_heap:
+            time_ki, i = heapq.heappop(min_heap)
+            if i in min_times:
+                continue
+            
+            min_times[i] = time_ki
+
+            for nei, nei_time in graph[i]:        
+                if nei not in min_times:
+                    heapq.heappush(min_heap, (time_ki + nei_time, nei))
+
+        if len(min_times) == n:
+            return max(min_times.values())
+        else:
+            return -1
